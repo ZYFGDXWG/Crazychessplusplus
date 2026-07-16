@@ -1,5 +1,5 @@
 # **!!看我看我!!**
-# Crazychessplusplus-0.1.x-RC1
+# Crazychessplusplus
 ###### hello~
 这是一个由**标准C**制作的命令行(交互式)国际象棋变体  
 *Crazychessplusplus.c*是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
