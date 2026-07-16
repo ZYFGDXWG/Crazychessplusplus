@@ -1,0 +1,380 @@
+#ifndef chess_main_h
+#define chess_main_h
+#include<time.h>
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#define only_one_King 1
+#define try_open_file 1
+#define Crazyhouseplusplus_Use_ANSI 1
+#define Crazyhouseplusplus_draw_Move 1
+#define Crazyhouseplusplus_Input_end '\n'
+#define Crazyhouseplusplus_First_put_step 7
+#define Crazyhouseplusplus_file_name_lenth 69
+#define Crazyhouseplusplus_file_name \
+	"Crazychessplusplus_save[%Y-%m-%d+%H-%M-%S].Crazychessplusplus_file"
+#define __DEBUG__ 0
+enum Chesspiece
+{
+	C=0,
+	K=+1,Q=+2,R=+3,N=+4,B=+5,P=+6,
+	k=-1,q=-2,r=-3,n=-4,b=-5,p=-6
+};
+enum Auto_Check_Cmate_check
+{
+	White_C=+1,Black_C=-1,
+	both_iC=+2,both_uC=-2,
+	Give_UP=+1,GetHalf=+2,
+	FLUSH_C=+3,Undo_Sp=+4,
+	isCheck=+5,isCmate=+6,
+	reCheck=+8,reCmate=+9,
+	Clear_M=+0,reFFend=+7,
+	reEND=0
+};
+#if try_open_file==1
+static FILE*Crazyhouseplusplus_file=NULL;
+#endif
+static size_t Step=0,Step_n=10,Step_now=-1,MODE=0;
+static unsigned char (*Step_Save)[75];
+static unsigned char Pawn=99,only_save_Coding=0;
+#if Crazyhouseplusplus_draw_Move==1
+static unsigned char fr_BD_DPP_draw=255,to_BD_DPP_draw=255;
+#endif
+static signed char Chessboard[8][8]={0},Cheak_Chessboard[8][8];
+static signed char Crazyhouse_piece_W[5]={0},Crazyhouse_piece_B[5]={0};
+static const signed char const_Chessboard[8][8]=
+{
+	{r,n,b,q,k,b,n,r},
+	{p,p,p,p,p,p,p,p},
+	{C,C,C,C,C,C,C,C},
+	{C,C,C,C,C,C,C,C},
+	{C,C,C,C,C,C,C,C},
+	{C,C,C,C,C,C,C,C},
+	{P,P,P,P,P,P,P,P},
+	{R,N,B,Q,K,B,N,R}
+};
+static void Check_check();
+static inline void clear()
+{
+	Pawn=99,Step=0,Step_n=10,Step_now=-1,MODE=0;only_save_Coding=0;
+	#if Crazyhouseplusplus_draw_Move==1
+	fr_BD_DPP_draw=255,to_BD_DPP_draw=255;
+	#endif
+	memset(Crazyhouse_piece_W,0,sizeof(Crazyhouse_piece_W));
+	memset(Crazyhouse_piece_B,0,sizeof(Crazyhouse_piece_B));
+	memcpy(Chessboard,const_Chessboard,sizeof(const_Chessboard));
+}
+static void which_chesspiece(unsigned char line,unsigned char row)
+{
+	switch(Chessboard[line][row])
+	{
+		case Q: ++Crazyhouse_piece_B[0];break;
+		case R: ++Crazyhouse_piece_B[1];break;
+		case N: ++Crazyhouse_piece_B[2];break;
+		case B: ++Crazyhouse_piece_B[3];break;
+		case P: ++Crazyhouse_piece_B[4];break;
+		case q: ++Crazyhouse_piece_W[0];break;
+		case r: ++Crazyhouse_piece_W[1];break;
+		case n: ++Crazyhouse_piece_W[2];break;
+		case b: ++Crazyhouse_piece_W[3];break;
+		case p: ++Crazyhouse_piece_W[4];break;
+		default:break;
+	}
+}
+static void include_Chessboard_Coding_fun(unsigned char*input,unsigned char mode)
+{
+	for(signed char i=0;i<8;++i)
+	{
+		for(signed char j=0;j<8;++j)
+		{
+			switch(input[i*8+j])
+			{
+				case'K': Chessboard[i][j]=K;break;
+				case'Q': Chessboard[i][j]=Q;break;
+				case'R': Chessboard[i][j]=R;break;
+				case'N': Chessboard[i][j]=N;break;
+				case'B': Chessboard[i][j]=B;break;
+				case'P': Chessboard[i][j]=P;break;
+				case'k': Chessboard[i][j]=k;break;
+				case'q': Chessboard[i][j]=q;break;
+				case'r': Chessboard[i][j]=r;break;
+				case'n': Chessboard[i][j]=n;break;
+				case'b': Chessboard[i][j]=b;break;
+				case'p': Chessboard[i][j]=p;break;
+				default: Chessboard[i][j]=C;break;
+			}
+		}
+	}
+	if(mode==1)
+	{
+		for(unsigned char i=0,j=63;i<5;++i)
+			Crazyhouse_piece_W[i]=(input[++j]-'0')*100+(input[++j]-'0')*10+input[++j]-'0';
+		for(unsigned char i=0,j=78;i<5;++i)
+			Crazyhouse_piece_B[i]=(input[++j]-'0')*100+(input[++j]-'0')*10+input[++j]-'0';
+		Pawn=(input[94]-'0')*10+input[95]-'0';
+	}
+	else if(mode==2)
+	{
+		for(unsigned char i=0,j=63;i<5;++i)
+			Crazyhouse_piece_W[i]=input[++j];
+		for(unsigned char i=0,j=68;i<5;++i)
+			Crazyhouse_piece_B[i]=input[++j];
+		Pawn=input[74];
+	}
+}
+static unsigned char*output_Chessboard_Coding_fun()
+{
+	static unsigned char output_Chessboard_Coding[76]={0};
+	for(unsigned char i=0;i<8;++i)
+	{
+		for(unsigned char j=0;j<8;++j)
+		{
+			switch(Chessboard[i][j])
+			{
+				case K:  output_Chessboard_Coding[i*8+j]='K';break;
+				case Q:  output_Chessboard_Coding[i*8+j]='Q';break;
+				case R:  output_Chessboard_Coding[i*8+j]='R';break;
+				case N:  output_Chessboard_Coding[i*8+j]='N';break;
+				case B:  output_Chessboard_Coding[i*8+j]='B';break;
+				case P:  output_Chessboard_Coding[i*8+j]='P';break;
+				case k:  output_Chessboard_Coding[i*8+j]='k';break;
+				case q:  output_Chessboard_Coding[i*8+j]='q';break;
+				case r:  output_Chessboard_Coding[i*8+j]='r';break;
+				case n:  output_Chessboard_Coding[i*8+j]='n';break;
+				case b:  output_Chessboard_Coding[i*8+j]='b';break;
+				case p:  output_Chessboard_Coding[i*8+j]='p';break;
+				default: output_Chessboard_Coding[i*8+j]='#';break;
+			}
+		}
+	}
+	for(unsigned char i=0;i<5;++i) output_Chessboard_Coding[64+i]=Crazyhouse_piece_W[i];
+	for(unsigned char i=0;i<5;++i) output_Chessboard_Coding[69+i]=Crazyhouse_piece_B[i];
+	output_Chessboard_Coding[74]=Pawn;
+	output_Chessboard_Coding[75]='\0';
+	return output_Chessboard_Coding;
+}
+static void fprintf_output_Chessboard_Coding(unsigned char*input)
+{
+	#if try_open_file==1
+	if(!Crazyhouseplusplus_file)return;
+	fprintf(Crazyhouseplusplus_file,"%.64s",input);
+	for(signed char i=64;i<=73;++i)
+		fprintf(Crazyhouseplusplus_file,"%03d",input[i]);
+	fprintf(Crazyhouseplusplus_file,"%02d",input[74]);
+	fprintf(Crazyhouseplusplus_file,"\n");
+	#endif
+}
+static void SAVE_STEP()
+{
+	if(Step_now-1==Step_n||Step_now==-1)
+		Step_Save=(unsigned char(*)[75])realloc(Step_Save,(Step_n*=2)*sizeof(*Step_Save));
+	if(!Step_Save)exit(1);
+	memcpy(Step_Save[++Step_now],output_Chessboard_Coding_fun(),75);
+}
+static void Undo_Step(size_t input)
+{
+	Step_now-=input;
+	include_Chessboard_Coding_fun(Step_Save[Step_now],2);
+	Check_check();
+}
+static void Step_DETE(size_t input)
+{
+	Step=Step-input-1;
+	Step_now=Step;
+}
+static void DELT_STEP()
+{
+	free(Step_Save);
+	Step_Save=NULL;
+	Step_n=10,Step_now=0;
+}
+#if only_one_King==1
+static unsigned char is_check(unsigned char DPP)
+{
+	#define C(x,y) (DPP?x:y)
+	signed char i,j;
+	for(i=0;i<=7;++i)
+		for(j=0;j<=7;++j)
+			if(Chessboard[i][j]==C(K,k))
+			{
+				if( DPP)if(Cheak_Chessboard[i][j]==Black_C||Cheak_Chessboard[i][j]==both_iC)return 1;
+				if(!DPP)if(Cheak_Chessboard[i][j]==White_C||Cheak_Chessboard[i][j]==both_iC)return 1;
+				return 0;
+			}
+	#undef C
+	exit(-1);
+}
+#else
+static unsigned char is_check(unsigned char DPP)
+{
+	#define C(x,y) (DPP?x:y)
+	signed char i,j,find_k=0;
+	for(i=0;i<=7;++i)
+		for(j=0;j<=7;++j)
+			if(Chessboard[i][j]==C(K,k))
+			{
+				find_k=1;
+				if( DPP)if(Cheak_Chessboard[i][j]==Black_C||Cheak_Chessboard[i][j]==both_iC)return 1;
+				if(!DPP)if(Cheak_Chessboard[i][j]==White_C||Cheak_Chessboard[i][j]==both_iC)return 1;
+			}
+	#undef C
+	if(find_k)return 0;exit(-1);
+}
+#endif
+static inline char*get_time(char*output)
+{
+	time_t time_v;
+	struct tm*S_time;
+	time(&time_v);
+	S_time=localtime(&time_v);
+	strftime(output,Crazyhouseplusplus_file_name_lenth,Crazyhouseplusplus_file_name,S_time);
+	return output;
+}
+static inline unsigned char is_Y_N(unsigned char*input)
+{
+	switch(*input)
+	{
+		case'Y':case'y':case'1':*input='Y';return 1;
+		case'N':case'n':case'0':*input='N';return 2;
+		default:return 0;
+	}
+}
+static inline void open_file()
+{
+	#if try_open_file==1
+	char*output=(char*)malloc(sizeof(char)*Crazyhouseplusplus_file_name_lenth);
+	Crazyhouseplusplus_file=fopen(get_time(output),"a");
+	free(output);
+	output=NULL;
+	if(!Crazyhouseplusplus_file)
+	{perror("__Can not open FILE__");exit(404);}
+	#endif
+}
+static inline void flushfile()
+{
+	#if try_open_file==1
+	if(Crazyhouseplusplus_file)
+		fflush(Crazyhouseplusplus_file);
+	fflush(stdout);
+	#endif
+}
+static inline void closefile()
+{
+	#if try_open_file==1
+	if(!Crazyhouseplusplus_file)return;
+	fclose(Crazyhouseplusplus_file);
+	Crazyhouseplusplus_file=NULL;
+	#endif
+}
+static void repare(unsigned char*i,unsigned char*mode)
+{
+	unsigned char input;
+	size_t lenth=97;
+	#define YN "(Y;y;1/N;n;0):"
+	unsigned char*inputs=(unsigned char*)malloc(sizeof(unsigned char)*lenth),*winputs;(void)winputs;
+	printf("---------------------------------------------\n");
+	#if __DEBUG__==0
+	printf("fast begin?" YN);fflush(stdout);
+	do{input=getchar();}while(!is_Y_N(&input));
+	#elif __DEBUG__==1
+	input='Y';
+	ungetc('\n',stdin);
+	#endif
+	if(input=='Y')
+	{
+		#if __DEBUG__==0
+		open_file();
+		*i=0,*mode=0;
+		#elif __DEBUG__==1
+		*i=0,*mode=1;
+		#endif
+		while(getchar()!='\n');
+		clear();
+		SAVE_STEP();
+		return;
+	}
+	#if try_open_file==1
+	printf("save?" YN);fflush(stdout);
+	do{input=getchar();}while(!is_Y_N(&input));
+	if(input=='Y')
+	{
+		#if 0
+		printf("input Storage Address:");fflush(stdout);
+		for(size_t i=0;i!=(size_t)-1;++i)
+		{
+			input=getchar();
+			if(input!='\n')inputs[i]=input;
+			else           inputs[i]='\0',i=-2;
+			if(i==lenth-1&&inputs[i]!='\0')
+			{
+				lenth*=1.5;
+				winputs=(unsigned char*)realloc(inputs,lenth*sizeof(unsigned char));
+				if(!winputs)exit(1);
+				inputs=winputs;
+			}
+		}
+		#endif
+		open_file();
+		printf("only save Coding?" YN);fflush(stdout);
+		do{input=getchar();}while(!is_Y_N(&input));
+		if(input=='Y') only_save_Coding=1;
+	}
+	#endif
+	printf("Change the board direction?" YN);fflush(stdout);
+	do{input=getchar();}while(!is_Y_N(&input));
+	if(input=='N')
+	{
+		printf("Use the white pieces board?" YN);fflush(stdout);
+		do{input=getchar();}while(!is_Y_N(&input));
+		if(input=='Y')*i=0,*mode=1;else *i=0,*mode=2;
+	}
+	else *i=0,*mode=0;
+	printf("New begin?" YN);fflush(stdout);
+	do{input=getchar();}while(!is_Y_N(&input));
+	clear();
+	if(input=='N')
+	{
+		#if 0
+		lenth=97;
+		winputs=(unsigned char*)realloc(inputs,lenth*sizeof(unsigned char));
+		if(!winputs)exit(1);
+		inputs=winputs;
+		#endif
+		printf("input Coding>>>");fflush(stdout);
+		scanf("%97s",inputs);
+		if(inputs[0]!='N'&&inputs[0]!='n')
+			include_Chessboard_Coding_fun(inputs,1);
+		while(getchar()!='\n');
+		printf("Is white move?" YN);fflush(stdout);
+		do{input=getchar();}while(!is_Y_N(&input));
+		if(input=='Y')*i=0;else *i=1;
+	}
+	#undef YN
+	free(inputs);inputs=NULL;
+	while(getchar()!='\n');
+	SAVE_STEP();
+	return;
+}
+static void GG()
+{
+	unsigned char input;
+	#define YN "(Y;y;1/N;n;0):"
+	#if __DEBUG__==0&&try_open_file==1
+	if(!Crazyhouseplusplus_file)
+	{
+		printf("save(only Coding)?" YN);
+		fflush(stdout);
+		do{input=getchar();}while(!is_Y_N(&input));
+		if(input=='Y')
+		{
+			open_file();
+			for(size_t i=0;i<Step_now;++i)fprintf_output_Chessboard_Coding(Step_Save[i]);
+			closefile();
+		}
+	}
+	#endif
+	closefile();
+	DELT_STEP();
+	#undef YN
+}
+#endif
