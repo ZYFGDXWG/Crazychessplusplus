@@ -311,16 +311,13 @@ static unsigned char input(unsigned char DPP)
 		#define C(x,y) (DPP?(x):(y))
 		if(wbuffer[wPosition-2]=='x')
 			if(Position==C&&wbuffer[0]!='P'||C(Position>0,Position<0))
-				goto ERROR;
-			else if(wbuffer[0]=='P'&& DPP)
+				goto ERROR;else
+			if(wbuffer[0]=='P'&& DPP)
 				if(Chessboard[toPosition%10+1][toPosition/10]!=p&&(Pawn%10==toPosition%10+1)&&(Pawn/10==toPosition/10))
-					goto ERROR;
-				else;
-			else if(wbuffer[0]=='P'&&!DPP)
+					goto ERROR;else;else
+			if(wbuffer[0]=='P'&&!DPP)
 				if(Chessboard[toPosition%10-1][toPosition/10]!=P&&(Pawn%10==toPosition%10-1)&&(Pawn/10==toPosition/10))
-					goto ERROR;
-				else;
-			else;
+					goto ERROR;else;else;
 		else if(Position!=C)goto ERROR;
 		#undef C
 		#undef Position
