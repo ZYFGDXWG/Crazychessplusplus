@@ -1587,10 +1587,10 @@ static unsigned char input(unsigned char DPP)
 			if(Position==C&&wbuffer[0]!='P'||C(Position>0,Position<0))
 				goto ERROR;else
 			if(wbuffer[0]=='P'&& DPP)
-				if(Chessboard[toPosition%10+1][toPosition/10]!=p)
+				if(Chessboard[toPosition%10+1][toPosition/10]!=p&&(Pawn%10==toPosition%10+1)&&(Pawn/10==toPosition/10))
 					goto ERROR;else;else
 			if(wbuffer[0]=='P'&&!DPP)
-				if(Chessboard[toPosition%10-1][toPosition/10]!=P)
+				if(Chessboard[toPosition%10-1][toPosition/10]!=P&&(Pawn%10==toPosition%10-1)&&(Pawn/10==toPosition/10))
 					goto ERROR;else;else;
 		else if(Position!=C)goto ERROR;
 		#undef C
