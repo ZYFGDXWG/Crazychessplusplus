@@ -1,9 +1,12 @@
 # **!!看我看我!!**
 # Crazychessplusplus
+
 ###### hello~
+
 这是一个由**标准C**制作的命令行(交互式)国际象棋变体  
 *Crazychessplusplus.c*是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
-*Crazychessplusplus.7z/.zip*是那个*Crazychessplusplus.exe*的压缩包
+*Crazychessplusplus.7z/.zip*是*Crazychessplusplus.exe*的压缩包
+
 ### 变体的特殊规则  
 
 **兵的任意升变::**  
@@ -24,7 +27,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;若在标准移动路径上有己方棋子,可以跳过它(目标格不能被将军).
 
 ### 变体的输入要求  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*移动输入*:坐标(UCI/SAN)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*移动输入*:坐标(UCI/SAN)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*易位输入*:在坐标(UCI)后加(-R/-Q)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*升变输入*:在坐标(UCI)后加(Q/R/N/B/q/r/n/b)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*认输输入*:GG  
@@ -32,10 +35,15 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*撤销输入*:undo  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*刷新输入*:F  
 
+### 特殊输入
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*完整设置时使用黑先初始界面*:在"input Coding>>>"中输入'N'或'n'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*获取标准命令行程序仓库链接*:在"input Coding>>>"中输入'H'或'h'  
+
 (L表示\[a,h\]的占位符,N是\[1,8的占位符\],U是(Q/R/N/B/q/r/n/b)的占位符)  
 UCI坐标是先起始坐标然后目标坐标(LNLN).  
 兵升变在输入正常坐标之后写U.(LNLNU).  
 易位就先王坐标，如果是:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.王车易位就加目标车的坐标和-R,  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.王后易位就加目标后的坐标和-Q.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.王车易位加(拼接)目标车的坐标(UCI)和-R,  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.王后易位加(拼接)目标后的坐标(UCI)和-Q.  
+
 ###### ciallo~
