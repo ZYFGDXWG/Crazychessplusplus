@@ -4,14 +4,14 @@
 */
 #ifndef chess_main_fun_h
 #define chess_main_fun_h
-#include"01-main.h"
-#include"04-chessK.h"
-#include"05-chessQ.h"
-#include"06-chessR.h"
-#include"07-chessN.h"
-#include"08-chessB.h"
-#include"09-chessP.h"
-#include"03-chess_main_buffer.h"
+#include"main.h"
+#include"chessK.h"
+#include"chessQ.h"
+#include"chessR.h"
+#include"chessN.h"
+#include"chessB.h"
+#include"chessP.h"
+#include"chess_main_buffer.h"
 #if Crazychessplusplus_Use_ANSI
 	#define col_fg(r,g,b) "\033[38;2;"#r";"#g";"#b"m"
 	#define col_bg(r,g,b) "\033[48;2;"#r";"#g";"#b"m"
@@ -311,13 +311,16 @@ static unsigned char input(unsigned char DPP)
 		#define C(x,y) (DPP?(x):(y))
 		if(wbuffer[wPosition-2]=='x')
 			if(Position==C&&wbuffer[0]!='P'||C(Position>0,Position<0))
-				goto ERROR;else
-			if(wbuffer[0]=='P'&& DPP)
-				if(Chessboard[toPosition%10+1][toPosition/10]!=p)
-					goto ERROR;else;else
-			if(wbuffer[0]=='P'&&!DPP)
-				if(Chessboard[toPosition%10-1][toPosition/10]!=P)
-					goto ERROR;else;else;
+				goto ERROR;
+			else if(wbuffer[0]=='P'&& DPP)
+				if(Chessboard[toPosition%10+1][toPosition/10]!=p&&(Pawn%10==toPosition%10+1)&&(Pawn/10==toPosition/10))
+					goto ERROR;
+				else;
+			else if(wbuffer[0]=='P'&&!DPP)
+				if(Chessboard[toPosition%10-1][toPosition/10]!=P&&(Pawn%10==toPosition%10-1)&&(Pawn/10==toPosition/10))
+					goto ERROR;
+				else;
+			else;
 		else if(Position!=C)goto ERROR;
 		#undef C
 		#undef Position
