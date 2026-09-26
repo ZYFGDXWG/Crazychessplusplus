@@ -2,6 +2,7 @@
 # Crazychessplusplus
 
 这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限/STD/only-cmd/)  
+编译参数:`-std=c99 -Ofast -pedantic-errors -Wall -Wextra -Werror -Wshadow`  
 *10-Crazychessplusplus.c*是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
 *12-/13-Crazychessplusplus.7z/.zip*是*11-Crazychessplusplus.exe*的压缩包
 
