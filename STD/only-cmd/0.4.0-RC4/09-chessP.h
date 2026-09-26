@@ -1,3 +1,7 @@
+/*
+**SPDX-FileCopyrightText: 2026 FRLT <FRLT_Codeberg@163.com>
+**SPDX-License-Identifier: GPL-3.0-only
+*/
 #ifndef chessP_h
 #define chessP_h
 #include"01-main.h"

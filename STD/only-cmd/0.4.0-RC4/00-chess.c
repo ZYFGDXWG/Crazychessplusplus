@@ -1,3 +1,7 @@
+/*
+**SPDX-FileCopyrightText: 2026 FRLT <FRLT_Codeberg@163.com>
+**SPDX-License-Identifier: GPL-3.0-only
+*/
 #include"02-chess_main_fun.h"
 int main(void)
 {

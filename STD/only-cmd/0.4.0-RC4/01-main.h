@@ -1,3 +1,7 @@
+/*
+**SPDX-FileCopyrightText: 2026 FRLT <FRLT_Codeberg@163.com>
+**SPDX-License-Identifier: GPL-3.0-only
+*/
 #ifndef chess_main_h
 #define chess_main_h
 #include<time.h>
