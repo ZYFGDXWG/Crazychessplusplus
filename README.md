@@ -1,11 +1,11 @@
 # **!!看我看我!!**
 # Crazychessplusplus
 
-###### hello~
+这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限/STD/only-cmd/)  
+*10-Crazychessplusplus.c*是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
+*12-/13-Crazychessplusplus.7z/.zip*是*11-Crazychessplusplus.exe*的压缩包
 
-这是一个由**标准C**制作的命令行(交互式)国际象棋变体  
-*Crazychessplusplus.c*是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
-*Crazychessplusplus.7z/.zip*是*Crazychessplusplus.exe*的压缩包
+###### hello~
 
 ### 变体的特殊规则  
 
@@ -13,11 +13,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在达成标准国际象棋兵升变的前提下,除变为己方的棋子,也可以变为对方的.(均非王非兵).  
 
 **任意王车易位::** 在王不被攻时且王移动路径不被除目标车的棋子阻挡:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.若王在横向上距离目标车更近,则王向车的方向横移两格,车移到王移动方向的反向延长线并紧贴王;  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.若王在竖向上距离目标车更近,则王向车的方向竖移两格,车移到王移动方向的反向延长线并紧贴王;  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.若王在横向上距离目标车更近,则王向车的方向横移两格,车移到王移动方向的反向延长线并紧贴王再移回原行;  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.若王在竖向上距离目标车更近,则王向车的方向竖移两格,车移到王移动方向的反向延长线并紧贴王再移回原列;  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.若王和车恰好在同一条斜向上,则王向车的方向斜移两格,车移到王移动方向的反向延长线并紧贴王.
 
-**王后易位::** 在王不被攻时:  
+**王后换位::** 在王不被攻时:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;王可以和横竖两格斜线一格(共12格)的范围内的后交换位置.
 
 **Crazyhouse++::** 在Crazyhouse的基础上:  
@@ -36,14 +36,17 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*刷新输入*:F  
 
 ### 特殊输入
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*完整设置时使用黑先初始界面*:在"input Coding>>>"中输入'N'或'n'  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*获取标准命令行程序仓库链接*:在"input Coding>>>"中输入'H'或'h'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*完整设置时使用黑先初始界面*:在"input Coding>>>"中输入'N'或'n'.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*获取标准命令行程序仓库链接*:在"input Coding>>>"中输入'H'或'h'.  
 
 (L表示\[a,h\]的占位符,N是\[1,8的占位符\],U是(Q/R/N/B/q/r/n/b)的占位符)  
 UCI坐标是先起始坐标然后目标坐标(LNLN).  
 兵升变在输入正常坐标之后写U.(LNLNU).  
-易位就先王坐标，如果是:  
+易位则先王坐标，如果是:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.王车易位加(拼接)目标车的坐标(UCI)和-R,  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.王后易位加(拼接)目标后的坐标(UCI)和-Q.  
+
+### SAN特殊情况
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Crazychessplusplus-SAN不识别或区分末尾的'+'或'#'或'\0'.  
 
 ###### ciallo~
