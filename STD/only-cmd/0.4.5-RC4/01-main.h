@@ -9,8 +9,8 @@
 #include<stdlib.h>
 #include<string.h>
 #define __DEBUG__ 0
-#define CantChangeDEF_Crazychessplusplus_Version_Number_STR "0.4.4"
-#define CantChangeDEF_Crazychessplusplus_Version_Number_DIG 000400400
+#define CantChangeDEF_Crazychessplusplus_Version_Number_STR "0.4.5"
+#define CantChangeDEF_Crazychessplusplus_Version_Number_DIG 000400500
 #define Crazychessplusplus_Use_ANSI        1
 #define Crazychessplusplus_draw_Move       1
 #define Crazychessplusplus_Input_end       '\n'
