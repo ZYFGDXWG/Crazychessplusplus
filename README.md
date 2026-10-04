@@ -37,7 +37,8 @@
 * *认输输入*:GG  
 * *议和输入*:1/2  
 * *撤销输入*:undo  
-* *刷新输入*:F  
+* *刷新输入*:F
+* *异常退出*:Enter Enter
 
 ### 特殊输入
 * 禁止输入`EOF`等特殊字符及非**ASCII**字符.  
@@ -45,18 +46,81 @@
 * *获取标准命令行程序仓库链接*:在"input Coding>>>"中输入'H'或'h'.  
 
 ### 输入格式
-* (L表示\[a,h\]的占位符,N是\[1,8的占位符\],U是(Q/R/N/B/q/r/n/b)的占位符)  
-* UCI坐标是先起始坐标然后目标坐标(LNLN).兵升变在输入正常坐标之后写U.(LNLNU).  
+* UCI坐标是先起始坐标然后目标坐标(LNLN).兵升变在输入正常坐标之后写U(LNLNU).(L是\[a,h\]的占位符,N是\[1,8\]的占位符,U是(Q/R/N/B/q/r/n/b)的占位符)  
 
-##### 易位则先王坐标，如果是:  
+#### 易位则先王坐标，如果是:  
 * 王车易位加(拼接)目标车的坐标(UCI)和-R,  
 * 王后易位加(拼接)目标后的坐标(UCI)和-Q.  
 
-### SAN特殊情况
+#### SAN特殊情况
 * Crazychessplusplus-SAN不识别或区分末尾的'+'或'#'或'\0'.  
 
 ### 文件特殊情况
 * 文件内`InputMove`表示将要走的方式.  
 * 保存文件(.Crazychessplusplus_file)和文本文件(.txt)完全一致,为避免意外的修改,使用较少见的后缀.(可以使用记事本打开).  
+
+
+### 特殊时期
+
+#### 编译时设置期
+* 编译时设置使用配置宏设置,编译时设置期属于gcc的编译期.  
+
+##### 配置宏
+**常规配置宏**:
+|名称                              |默认值                                                                 |功能                           |可设置值|
+|:---------------------------------|:---------------------------------------------------------------------|:------------------------------|:--------|
+|\_\_DEBUG\_\_                     |0                                                                     |编译时设置期设置运行时设置期内容  |\[0,1\]  |
+|Crazychessplusplus_Use_ANSI       |1                                                                     |是否可用着色器                  |\[0,1\]  |
+|Crazychessplusplus_draw_Move      |1                                                                     |是否画出移动                    |\[0,1\]  |
+|Crazychessplusplus_Input_end      |'\n'                                                                  |输入终止符                      |\[0,255\]|
+|Crazychessplusplus_only_stack     |0                                                                     |是否在栈上保存走法而不是堆       |\[0,1\]   |
+|Crazychessplusplus_stack_lenth    |200                                                                   |在栈上保存走法时最多保存的步数    |\[0,INF\)|
+|Crazychessplusplus_try_open_file  |1                                                                     |是否尝试打开文件                |\[0,1\]   |
+|Crazychessplusplus_only_one_King  |1                                                                     |是否只有一个王                  |\[0,1\]  |
+|Crazychessplusplus_First_put_step |7                                                                     |允许`Crazyhouseplusplus`的第一步|\[0,INF\)|
+|Crazychessplusplus_Use_Uchesspiece|0                                                                     |是否使用特殊字符渲染棋子         |\[0,1\]  |
+|Crazychessplusplus_Crazyhouse_draw|col_bg(0,0,0) col_fg(255,255,255)                                     |持有棋子部分前景色和背景色       |COLOR    |
+|Crazychessplusplus_file_name_lenth|69                                                                    |文件名长度                      |\[0,INF\)|
+|Crazychessplusplus_file_name      |"Crazychessplusplus_save\[%Y-%m-%d+%H-%M-%S\].Crazychessplusplus_file"|文件名格式                      |char*    |
+
+<br>
+
+**UNICODE配置宏**(在Crazychessplusplus_Use_Uchesspiece==1时启用,使用时不保证格式正确):
+|名称         |默认值|功能                |可设置值  |
+|:------------|:----|:-------------------|:--------|
+|K_Uchesspiece|"wK" |设置白王的非ASCII渲染|ANY-THING|
+|Q_Uchesspiece|"wQ" |设置白后的非ASCII渲染|ANY-THING|
+|R_Uchesspiece|"wR" |设置白车的非ASCII渲染|ANY-THING|
+|N_Uchesspiece|"wN" |设置白马的非ASCII渲染|ANY-THING|
+|B_Uchesspiece|"wB" |设置白象的非ASCII渲染|ANY-THING|
+|P_Uchesspiece|"wP" |设置白兵的非ASCII渲染|ANY-THING|
+|k_Uchesspiece|"bk" |设置黑王的非ASCII渲染|ANY-THING|
+|q_Uchesspiece|"bq" |设置黑后的非ASCII渲染|ANY-THING|
+|r_Uchesspiece|"br" |设置黑车的非ASCII渲染|ANY-THING|
+|n_Uchesspiece|"bn" |设置黑马的非ASCII渲染|ANY-THING|
+|b_Uchesspiece|"bb" |设置黑象的非ASCII渲染|ANY-THING|
+|p_Uchesspiece|"bp" |设置黑兵的非ASCII渲染|ANY-THING|
+|C_Uchesspiece|"  " |设置空白的非ASCII渲染|ANY-THING|
+|c_Uchesspiece|""   |设置填充的非ASCII渲染|ANY-THING|
+
+#### 运行时设置期
+* 运行时设置使用stdin设置,运行时设置期属于可执行文件开始运行到第一张棋盘打印.  
+* 运行时设置期不进行输入缓冲区清空.  
+* 默认填充(启用fast begin时):1011.  
+* 询问项根据需要询问,不一定在运行时设置期出现全部询问项.  
+
+##### 询问项
+**询问项**:
+|名称                                       |功能               |可设置值        |
+|:------------------------------------------|:-----------------|:--------------|
+|fast begin?(Y;y;1/N;n;0):                  |快速启动           |\[Y,y,1,N,n,0\)|
+|save?(Y;y;1/N;n;0):                        |是否保存到文件      |\[Y,y,1,N,n,0\)|
+|only save Coding?(Y;y;1/N;n;0):            |是否仅保存编码      |\[Y,y,1,N,n,0\)|
+|Change the board direction?(Y;y;1/N;n;0):  |是否改变棋盘方向    |\[Y,y,1,N,n,0\)|
+|Use the white pieces board?(Y;y;1/N;n;0):  |是否使用的是白方棋盘|\[Y,y,1,N,n,0\)|
+|New begin?(Y;y;1/N;n;0):                   |是否使用新的开始    |\[Y,y,1,N,n,0\)|
+|input Coding\[also H/h to help(README)\]>>>|输入编码以从此处开始|\[Y,y,1,N,n,0\)|
+|Is white move?(Y;y;1/N;n;0):               |是否为白方走棋      |\[Y,y,1,N,n,0\)|
+|Step:                                      |步数               |\[0,INF\)      |
 
 ###### ciallo~
