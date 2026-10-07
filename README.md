@@ -8,6 +8,8 @@
 头文件顺序为`01-03-04-05-06-07-08-09-02-00`(可能需要手动删除部分头文件调用)  
 (`STD-Crazychessplusplus`和`unSTD-Crazychessplusplus`均属于`Crazychessplusplus`)  
 
+### Chess piece graphics by Colin M.L. Burnett, used under the GPL License.
+
 ###### hello~
 
 ### 变体的特殊规则  
@@ -60,7 +62,8 @@
 
 ### 文件特殊情况
 * 文件内`InputMove`表示将要走的方式.
-* 保存文件(`.Crazychessplusplus_file`)和文本文件(`.txt`)完全一致,为避免意外的修改,使用较少见的后缀.(可以使用记事本打开).  
+* 保存文件(`.Crazychessplusplus_file`)和文本文件(`.txt`)完全一致,为避免意外的修改,使用较少见的后缀.
+* 保存文件(`.Crazychessplusplus_file`)可以使用记事本或专用着色器打开(/STD/only-cmd/.shader/).  
 
 ### 编码
 * 96位可读编码.  
@@ -100,6 +103,8 @@
 |Crazychessplusplus_file_name_lenth|69                                                                    |文件名长度                      |\[0,INF\)|
 |Crazychessplusplus_file_name      |"Crazychessplusplus_save\[%Y-%m-%d+%H-%M-%S\].Crazychessplusplus_file"|文件名格式                      |char*    |
 
+**特殊的**:不建议使用或修改 *\_\_DEBUG\_\_* .  
+
 <br>
 
 **UNICODE配置宏**(在*Crazychessplusplus_Use_Uchesspiece==1*时启用,使用时不保证格式正确):
@@ -128,7 +133,7 @@
 可修改值(使用时不保证代码仍正确):`ANY-THING`  
 
 #### 运行时设置期
-* 运行时设置使用*stdin*设置,运行时设置期属于可执行文件开始运行到第一张棋盘打印.  
+* 运行时设置使用*stdin*设置,运行时设置期属于可执行文件开始运行到第一张棋盘打印并单局游戏结束重问是否保存编码开始到单局结束时.  
 * 运行时设置期不进行输入缓冲区清空.  
 * 默认填充(启用 *fast begin?* 时):`1011`.  
 * 询问项根据需要询问,不一定在运行时设置期出现全部询问项.  
@@ -146,5 +151,8 @@
 |input Coding\[also H/h to help(README)\]>>>|输入编码以从此处开始|\[Y,y,1,N,n,0\)|
 |Is white move?(Y;y;1/N;n;0):               |是否为白方走棋      |\[Y,y,1,N,n,0\)|
 |Step:                                      |步数               |\[0,INF\)      |
+
+**特殊的**:从自定义局面开始可能需要输入`F`以刷新.  
+**特殊的**:不保证非从1开始的Step可以正确undo(至少在初始Step和初始Step+1时).  
 
 ###### ciallo~
