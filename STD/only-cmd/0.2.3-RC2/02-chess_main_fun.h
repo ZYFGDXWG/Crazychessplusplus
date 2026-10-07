@@ -4,14 +4,14 @@
 */
 #ifndef chess_main_fun_h
 #define chess_main_fun_h
-#include"main.h"
-#include"chessK.h"
-#include"chessQ.h"
-#include"chessR.h"
-#include"chessN.h"
-#include"chessB.h"
-#include"chessP.h"
-#include"chess_main_buffer.h"
+#include"01-main.h"
+#include"04-chessK.h"
+#include"05-chessQ.h"
+#include"06-chessR.h"
+#include"07-chessN.h"
+#include"08-chessB.h"
+#include"09-chessP.h"
+#include"03-chess_main_buffer.h"
 #if Crazychessplusplus_Use_ANSI
 	#define col_fg(r,g,b) "\033[38;2;"#r";"#g";"#b"m"
 	#define col_bg(r,g,b) "\033[48;2;"#r";"#g";"#b"m"
