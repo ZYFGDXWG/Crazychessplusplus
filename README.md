@@ -8,8 +8,6 @@
 头文件顺序为`01-03-04-05-06-07-08-09-02-00`(可能需要手动删除部分头文件调用)  
 (`STD-Crazychessplusplus`和`unSTD-Crazychessplusplus`均属于`Crazychessplusplus`)  
 
-### Chess piece graphics by Colin M.L. Burnett, used under the GPL License.
-
 ###### hello~
 
 ### 变体的特殊规则  
