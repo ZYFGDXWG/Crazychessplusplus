@@ -1,0 +1,108 @@
+/*
+**SPDX-FileCopyrightText: 2026 FRLT <FRLT_Codeberg@163.com>
+**SPDX-License-Identifier: GPL-3.0-only
+*/
+#ifndef chessP_h
+#define chessP_h
+#include"01-main.h"
+#define C(x,y) (DPP?x:y)
+#define PAWN \
+	do\
+	{\
+		switch(getlast_())\
+		{\
+			case'Q':Chessboard[toline][torow]=Q;break;\
+			case'R':Chessboard[toline][torow]=R;break;\
+			case'N':Chessboard[toline][torow]=N;break;\
+			case'B':Chessboard[toline][torow]=B;break;\
+			case'q':Chessboard[toline][torow]=q;break;\
+			case'r':Chessboard[toline][torow]=r;break;\
+			case'n':Chessboard[toline][torow]=n;break;\
+			case'b':Chessboard[toline][torow]=b;break;\
+			default:return 1;\
+		}\
+	}while(0)
+#define cuc const unsigned char
+static inline char getlast_(void);
+static inline void Check_check(void);
+static inline void auto_Check_Cmate_check_P(cuc line,cuc row)
+{
+	#define thisPosition(x,y) Cheak_Chessboard[line+x][row+y]
+	#define Cf(t,x,y,z) t=(t==x||t==both_iC?y:z)
+	if(Chessboard[line][row]>0)
+	{
+		if(row!=0&&line!=0) Cf(thisPosition(-1,-1),Black_C,both_iC,White_C);
+		if(row!=7&&line!=0) Cf(thisPosition(-1,+1),Black_C,both_iC,White_C);
+	}
+	else if(Chessboard[line][row]<0)
+	{
+		if(row!=0&&line!=7) Cf(thisPosition(+1,-1),White_C,both_iC,Black_C);
+		if(row!=7&&line!=7) Cf(thisPosition(+1,+1),White_C,both_iC,Black_C);
+	}
+	#undef Cf
+	#undef thisPosition
+}
+static inline unsigned char CanMove_P(cuc DPP,cuc frPosition,cuc toPosition)
+{
+	const unsigned char toline=line(toPosition),torow=row(toPosition);
+	const unsigned char frline=line(frPosition);
+	if(frPosition+C(-16,+16)==toPosition&&Chessboard[toline][torow]==C)return 1;
+	else if
+	(
+		frPosition+C(-32,+32)==toPosition&&C(frline==6,frline==1)
+		&&Chessboard[toline+C(+1,-1)][torow]==C&&Chessboard[toline][torow]==C
+	)return 1;
+	else if(frPosition+C(-15,+17)==toPosition||frPosition+C(-17,+15)==toPosition)
+	{
+		if     (C(Chessboard[toline][torow]<C,Chessboard[toline][torow]>C))return 1;
+		else if(toPosition+C(+16,-16)==Pawn&&Chessboard[toline][torow]==C) return 1;
+		else                                                               return 0;
+	}
+	else return 0;
+}
+static inline unsigned char Move_P(cuc DPP,cuc frPosition,cuc toPosition)
+{
+	const unsigned char toline=line(toPosition),torow=row(toPosition);
+	const unsigned char frline=line(frPosition),frrow=row(frPosition);
+	if(frPosition+C(-16,+16)==toPosition&&Chessboard[toline][torow]==C)
+	{
+		if(toline==C(0,7)) PAWN;
+		Chessboard[frline][frrow]=C;
+		Chessboard[toline][torow]=C(P,p);
+	}
+	else if
+	(
+		frPosition+C(-32,+32)==toPosition&&C(frline==6,frline==1)
+		&&Chessboard[toline+C(+1,-1)][torow]==C&&Chessboard[toline][torow]==C
+	)
+	{
+		Pawn=toPosition;
+		Chessboard[frline][frrow]=C;
+		Chessboard[toline][torow]=C(P,p);
+	}
+	else if(frPosition+C(-15,+17)==toPosition||frPosition+C(-17,+15)==toPosition)
+	{
+		if(C(Chessboard[toline][torow]<C,Chessboard[toline][torow]>C))
+		{
+			which_chesspiece(toline,torow);
+			Chessboard[frline][frrow]=C;
+			Chessboard[toline][torow]=C(P,p);
+			if(toline==C(0,7)) PAWN;
+		}
+		else if(toPosition+C(+16,-16)==Pawn&&Chessboard[toline][torow]==C)
+		{
+			which_chesspiece(toline+C(+1,-1),torow);
+			Chessboard[frline         ][frrow]=C;
+			Chessboard[toline         ][torow]=C(P,p);
+			Chessboard[toline+C(+1,-1)][torow]=C;
+		}
+		else return 1;
+	}
+	else return 1;
+	Check_check();if(is_check(DPP)){Undo_Step(0);return 1;}
+	return 0;
+}
+#undef cuc
+#undef PAWN
+#undef C
+#endif
