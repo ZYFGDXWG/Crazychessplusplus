@@ -2,7 +2,9 @@
 # Crazychessplusplus
 
 这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限`[/STD/only-cmd/]`)  
-编译参数(gcc):`-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-qual -Wcast-align -Wwrite-strings -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wredundant-decls -Wnested-externs -Wcast-align -Wpointer-sign -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-default -Wunused-macros -Woverlength-strings -Wswitch-enum`  
+编译参数(*gcc*):  
+`-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-qual -Wcast-align -Wwrite-strings -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wnested-externs -Wcast-align -Wpointer-sign -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-default -Woverlength-strings -Wswitch-enum`  
+
 `10-Crazychessplusplus.c`是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
 `12-/13-Crazychessplusplus.7z/.zip`是`11-Crazychessplusplus.exe`的压缩包  
 头文件顺序为`01-03-04-05-06-07-08-09-02-00`(可能需要手动删除部分头文件调用)  
