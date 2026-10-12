@@ -1,8 +1,8 @@
 # **!!看我看我!!**
 # Crazychessplusplus
 
-这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限`/STD/only-cmd/`)  
-编译参数(gcc):`-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow`  
+这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限`\[/STD/only-cmd/\]`)  
+编译参数(gcc):`-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-qual -Wcast-align -Wwrite-strings -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wredundant-decls -Wnested-externs -Wcast-align -Wpointer-sign -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-default -Wunused-macros -Woverlength-strings -Wswitch-enum`  
 `10-Crazychessplusplus.c`是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
 `12-/13-Crazychessplusplus.7z/.zip`是`11-Crazychessplusplus.exe`的压缩包  
 头文件顺序为`01-03-04-05-06-07-08-09-02-00`(可能需要手动删除部分头文件调用)  
@@ -25,12 +25,12 @@
 
 **Crazyhouse++::** 在*Crazyhouse*的基础上:  
 * 若放置格为中心*3\*3*范围内没有其它棋子且在规定步数之后(默认第*7*步开始),可以在不消耗备用棋子的情况下放置一个非后棋子(棋盘界外算有子).  
-* 若放置格为中心横竖两格斜线一格(共*12*格)的范围内没有其它棋子且在规定步数之后(默认第*7*步开始),可以在不消耗备用棋子的情况下放置一个后(棋盘界外算有子).
-* **特殊的:** 吃掉兵升变的棋子将持有升变后的棋子,而非兵.
+* 若放置格为中心横竖两格斜线一格(共*12*格)的范围内没有其它棋子且在规定步数之后(默认第*7*步开始),可以在不消耗备用棋子的情况下放置一个后(棋盘界外算有子).  
+* **特殊的:** 吃掉兵升变的棋子将持有升变后的棋子,而非兵.  
 * **特殊的:** 若某个棋子持有数超过无符号字符类型最大值则此棋子持有数清零,重记.  
 
 **撑杆的国王::**   
-* 若在标准移动路径上有己方棋子,可以跳过它(目标格不能被将军).
+* 若在标准移动路径上有己方棋子,可以跳过它(目标格不能被将军).  
 
 ### 变体的输入要求  
 * *移动输入*:坐标(*UCI*/*SAN*)  
@@ -48,7 +48,7 @@
 * *获取标准命令行程序仓库链接*:在 *input Coding>>>* 中输入`H`或`h`.  
 
 ### 输入格式
-* *UCI*坐标是先起始坐标然后目标坐标(*LNLN*).兵升变在输入正常坐标之后写*U*(*LNLNU*).
+* *UCI*坐标是先起始坐标然后目标坐标(*LNLN*).兵升变在输入正常坐标之后写*U*(*LNLNU*).  
 (*L*是\[`a`,`h`\]的占位符,*N*是\[`1`,`8`\]的占位符,*U*是(`Q`/`R`/`N`/`B`/`q`/`r`/`n`/`b`)的占位符)  
 
 #### 易位则先王坐标，如果是:  
@@ -59,9 +59,10 @@
 * `Crazychessplusplus-SAN`不识别或区分末尾的`+`或`#`或`\0`.  
 
 ### 文件特殊情况
-* 文件内`InputMove`表示将要走的方式.
-* 保存文件(`.Crazychessplusplus_file`)和文本文件(`.txt`)完全一致,为避免意外的修改,使用较少见的后缀.
-* 保存文件(`.Crazychessplusplus_file`)可以使用记事本或专用着色器打开(/STD/only-cmd/.shader/).  
+* 文件内`InputMove`表示将要走的方式.  
+* 保存文件(`.Crazychessplusplus_file`)和文本文件(`.txt`)完全一致,为避免意外的修改,使用较少见的后缀.  
+* 保存文件(`.Crazychessplusplus_file`)可以使用记事本或专用着色器打开.  
+* 专用着色器,需要ANSI支持,在\[/STD/only-cmd/.shader/\].  
 
 ### 编码
 * 96位可读编码.  
@@ -70,13 +71,13 @@
 * \[67,69\]存储白方持有车.  
 * \[70,72\]存储白方持有马.  
 * \[73,75\]存储白方持有象.  
-* \[76,78\]存储白方持有兵.
-* \[79,81\]存储黑方持有后.
-* \[82,84\]存储黑方持有车.
-* \[85,87\]存储黑方持有马.
-* \[88,90\]存储黑方持有象.
-* \[91,93\]存储黑方持有兵.
-* \[94,95\]存储过路兵格.
+* \[76,78\]存储白方持有兵.  
+* \[79,81\]存储黑方持有后.  
+* \[82,84\]存储黑方持有车.  
+* \[85,87\]存储黑方持有马.  
+* \[88,90\]存储黑方持有象.  
+* \[91,93\]存储黑方持有兵.  
+* \[94,95\]存储过路兵格.  
 
 ### 特殊时期
 
