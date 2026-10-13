@@ -58,7 +58,7 @@
 * 王后易位加(拼接)目标后的坐标(*UCI*)和`-Q`.  
 
 #### SAN特殊情况
-* `Crazychessplusplus-SAN`不识别或区分末尾的`+`或`#`或`\0`.  
+* `Crazychessplusplus-SAN-input`不识别或区分末尾的`+`或`#`或`\0`.  
 
 ### 文件特殊情况
 * 文件内`InputMove`表示将要走的方式.  
@@ -84,7 +84,7 @@
 ### 特殊时期
 
 #### 编译时设置期
-* 编译时设置使用配置宏设置,编译时设置期属于`gcc`的编译期.  
+* 编译时设置使用配置宏设置,编译时设置期属于*gcc*的编译期.  
 
 ##### 配置宏
 **常规配置宏**:
@@ -105,6 +105,7 @@
 |Crazychessplusplus_file_name      |"Crazychessplusplus_save\[%Y-%m-%d+%H-%M-%S\].Crazychessplusplus_file"|文件名格式                      |char*    |
 
 **特殊的**:不建议使用或修改 *\_\_DEBUG\_\_* .  
+**特殊的**:修改*Crazychessplusplus_First_put_step*项为`unSTD-Crazychessplusplus`.  
 
 <br>
 
@@ -128,7 +129,7 @@
 
 <br>
 
-**默认棋盘配置常量**(只有不修改此项时被视为`STD-Crazychessplusplus`,修改此项则为`unSTD-Crazychessplusplus`):  
+**默认棋盘配置常量**(修改此项为`unSTD-Crazychessplusplus`):  
 名称:`const_Chessboard\[8\]\[8\]`  
 默认值:`{{r,n,b,q,k,b,n,r},{p,p,p,p,p,p,p,p},{C,C,C,C,C,C,C,C},{C,C,C,C,C,C,C,C},{C,C,C,C,C,C,C,C},{C,C,C,C,C,C,C,C},{P,P,P,P,P,P,P,P},{R,N,B,Q,K,B,N,R}};`  
 可修改值(使用时不保证代码仍正确):`ANY-THING`  
