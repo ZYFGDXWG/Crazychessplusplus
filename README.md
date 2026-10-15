@@ -4,6 +4,7 @@
 这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限`[/STD/only-cmd/]`)  
 编译参数(*gcc*):  
 `-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-qual -Wcast-align -Wwrite-strings -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wnested-externs -Wcast-align -Wpointer-sign -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-default -Woverlength-strings -Wswitch-enum`  
+此程序需要在*CHAR_BIT<10*的操作系统上运行.  
 
 `10-Crazychessplusplus.c`是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
 `12-/13-Crazychessplusplus.7z/.zip`是`11-Crazychessplusplus.exe`的压缩包  
@@ -67,7 +68,11 @@
 
 ### 专用着色器`[/STD/only-cmd/.shader/]`
 * 着色器程序需要可使用的终端的ANSI支持.  
-* 着色器程序没用进程内正常退出,必须使用操作系统强制关闭.  
+* 着色器程序没有进程内正常退出,必须使用操作系统强制关闭.
+
+### 版本号
+* 字符串版本号从**0.4.3**格式确定为`"%01d.%01d.%01d"`(按*C*格式化解析).  
+* 八进制版本号从**0.5.3**格式确定为`0%02d%03d%03d`(按*C*格式化解析).  
 
 ### 编码
 * *96*位可读编码.  
