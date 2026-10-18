@@ -163,7 +163,7 @@ static inline void exit_(const signed int input,const char*inputs)
 static inline void clear(void)
 {
 	#if Crazychessplusplus_try_open_ifile==1
-	Input_file=stdin;
+	Input_file=stdin,Const_Input_file=stdin;
 	#endif
 	Pawn=CB_max,Step=0,Step_n=10,Step_now=-1,MODE=0,STR.bool=0,STR.buffer_command=0;only_save_Coding=0,
 	STR.output[0]='N',STR.output[1]='U',STR.output[2]=STR.output[3]='L',STR.output[4]='\0';
