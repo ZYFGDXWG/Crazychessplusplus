@@ -4,12 +4,19 @@
 这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限`[/STD/only-cmd/]`)  
 编译参数(*gcc*):  
 `-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-qual -Wcast-align -Wwrite-strings -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wnested-externs -Wcast-align -Wpointer-sign -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-default -Woverlength-strings -Wswitch-enum`  
-此程序需要在*CHAR_BIT<10*的操作系统上运行.  
 
 `10-Crazychessplusplus.c`是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
 `12-/13-Crazychessplusplus.7z/.zip`是`11-Crazychessplusplus.exe`的压缩包  
 头文件顺序为`01-03-04-05-06-07-08-09-02-00`(可能需要手动删除部分头文件调用)  
 (`STD-Crazychessplusplus`和`unSTD-Crazychessplusplus`均属于`Crazychessplusplus`)  
+
+### 需要的硬件
+1. 有一个操作系统.  
+2. *CHAR_BIT*<10.  
+  
+**若不满足**则可能导致:  
+1. 程序可能无法输出或结束.  
+2. 持有某一个棋子超过*3*位十进制时存储编码错误.  
 
 ###### #hello~
 
@@ -35,7 +42,7 @@
 **撑杆的国王::**   
 * 若在标准移动路径上有己方棋子,可以跳过它(目标格不能被将军).  
 
-### 变体的输入要求  
+### 变体的输入要求
 * *移动输入*:坐标(*UCI*/*SAN*)  
 * *易位输入*:在坐标(*UCI*)后加(`-R`/`-Q`)  
 * *升变输入*:在坐标(*UCI*)后加(`Q`/`R`/`N`/`B`/`q`/`r`/`n`/`b`)  
@@ -44,33 +51,39 @@
 * *撤销输入*:`undo`  
 * *刷新输入*:`F`  
 * *异常退出*:`Enter Enter`  
-
-### 特殊输入
-* 禁止输入`EOF`等特殊字符及非**ASCII**字符.  
+* *命令-终止从文件读取*:`\[\[EOF\]\]`或`\[\[End of File-input\]\]`  
+* *命令-存储读取时跳步*:`\[\[SOF\]\]`或`\[\[Stop of once File-input\]\]`  
+* **禁止输入**:`EOF`等特殊字符及非**ASCII**字符.  
 * *完整设置时使用黑先初始界面*:在 *input Coding>>>* 中输入`N`或`n`.  
 * *获取标准命令行程序仓库链接*:在 *input Coding>>>* 中输入`H`或`h`.  
+
+### 命令
+* `\[\[EOF\]\]`或`\[\[End of File-input\]\]`:从文件开始时:读到此命令时将输入换回*stdin*.  
+* `\[\[SOF\]\]`或`\[\[Stop of once File-input\]\]`:从文件开始时:读到此命令时将此次输入换回*stdin*.  
 
 ### 输入格式
 * *UCI*坐标是先起始坐标然后目标坐标(*LNLN*).兵升变在输入正常坐标之后写*U*(*LNLNU*).  
 (*L*是\[`a`,`h`\]的占位符,*N*是\[`1`,`8`\]的占位符,*U*是(`Q`/`R`/`N`/`B`/`q`/`r`/`n`/`b`)的占位符)  
-
-#### 易位则先王坐标，如果是:  
-* 王车易位加(拼接)目标车的坐标(*UCI*)和`-R`,  
-* 王后易位加(拼接)目标后的坐标(*UCI*)和`-Q`.  
-
-#### SAN特殊情况
-* `Crazychessplusplus-SAN-input`不识别或区分末尾的`+`或`#`或`\0`.  
+* 王车易位`王坐标`拼接`车坐标`拼接`-R`.  
+* 王后易位`王坐标`拼接`后坐标`拼接`-R`.  
+* `Crazychessplusplus-SAN-input`**不识别或区分**末尾的`+`或`#`或`\0`.  
 
 ### 文件特殊情况
 * 文件内`InputMove`表示将要走的方式.  
 * 保存文件(`.Crazychessplusplus_file`)和文本文件(`.txt`)完全一致,为避免意外的修改,使用较少见的后缀.  
 * 保存文件(`.Crazychessplusplus_file`)可以使用记事本或专用着色器打开.  
 
-### 专用着色器`[/STD/only-cmd/.shader/]`
+### 专用着色器`[/STD/only-cmd/.shader/]`  
 * 着色器程序需要可使用的终端的ANSI支持.  
-* 着色器程序没有进程内正常退出,必须使用操作系统强制关闭.
+* 着色器程序没有进程内正常退出,必须使用操作系统强制关闭.  
 
-### 版本号
+### 中断重新开始
+1. 存储由此仓库下载且未改动的(至少`0.6.0`)`11-Crazychessplusplus.exe`启用 *fast begin?* 时输出的`.Crazychessplusplus_file`.  
+2. 将此未改动的`.Crazychessplusplus_file`使用对应版本的`11-Crazychessplusplus.exe`打开.  
+3. 程序自动将可以写入的走法存储,若读取到*命令*则处理*命令*.  
+* **若文件被改动或不使用 _fast begin?_ 模式存储文件**:则*中断重新开始*不一定正确.  
+
+### 宏版本号
 * 字符串版本号从**0.4.3**格式确定为`"%01d.%01d.%01d"`(按*C*格式化解析).  
 * 八进制版本号从**0.5.3**格式确定为`0%02d%03d%03d`(按*C*格式化解析).  
 
@@ -89,10 +102,10 @@
 * \[*91*,*93*\]存储黑方持有兵.  
 * \[*94*,*95*\]存储过路兵格.  
 
-### 特殊操作
+### 可设置项
 
 #### 编译时设置期
-* 编译时设置使用配置宏设置,编译时设置期属于*gcc*的编译期.  
+* 编译时设置使用配置宏设置,编译时设置期属于*C*编译器的预处理期或编译期.  
 
 ##### 配置宏
 **常规配置宏**:
@@ -105,6 +118,7 @@
 |Crazychessplusplus_only_stack     |0                                                                     |是否在栈上保存走法而不是堆       |\[0,1\]   |
 |Crazychessplusplus_stack_lenth    |200                                                                   |在栈上保存走法时最多保存的步数    |\[0,INF\)|
 |Crazychessplusplus_try_open_file  |1                                                                     |是否尝试打开文件                |\[0,1\]   |
+|Crazychessplusplus_try_open_ifile |1                                                                     |是否启用从文件输入               |\[0,1\]  |
 |Crazychessplusplus_only_one_King  |1                                                                     |是否只有一个王                  |\[0,1\]  |
 |Crazychessplusplus_First_put_step |7                                                                     |允许`Crazyhouseplusplus`的第一步|\[0,INF\)|
 |Crazychessplusplus_Use_Uchesspiece|0                                                                     |是否使用特殊字符渲染棋子         |\[0,1\]  |
@@ -112,6 +126,9 @@
 |Crazychessplusplus_file_name_lenth|69                                                                    |文件名长度                      |\[0,INF\)|
 |Crazychessplusplus_file_name      |"Crazychessplusplus_save\[%Y-%m-%d+%H-%M-%S\].Crazychessplusplus_file"|文件名格式                      |char*    |
 
+**废弃**:  
+* *Crazychessplusplus_Input_end*:`0.6.0`废弃(规定为`'\n'`).
+  
 **特殊的**:不建议使用或修改 *\_\_DEBUG\_\_* .  
 **特殊的**:修改*Crazychessplusplus_First_put_step*项为`unSTD-Crazychessplusplus`.  
 
