@@ -129,8 +129,12 @@
 **废弃**:  
 * *Crazychessplusplus_Input_end*:`0.6.0`废弃(规定为`'\n'`).
   
-**特殊的**:不建议使用或修改 *\_\_DEBUG\_\_* .  
-**特殊的**:修改*Crazychessplusplus_First_put_step*项为`unSTD-Crazychessplusplus`.  
+**特殊的**:  
+* 不建议使用或修改 *\_\_DEBUG\_\_* .
+* *Crazychessplusplus_only_one_King*为`0`时允许王被吃但至少一个.  
+* 修改*Crazychessplusplus_only_one_King*项为`unSTD-Crazychessplusplus`.  
+* 修改*Crazychessplusplus_First_put_step*项为`unSTD-Crazychessplusplus`.  
+
 
 <br>
 
@@ -177,9 +181,10 @@
 |New begin?(Y;y;1/N;n;0):                   |是否使用新的开始    |\{Y,y,1,N,n,0\}|
 |input Coding\[also H/h to help(README)\]>>>|输入编码以从此处开始|\{Y,y,1,N,n,0\}|
 |Is white move?(Y;y;1/N;n;0):               |是否为白方走棋      |\{Y,y,1,N,n,0\}|
-|Step:                                      |步数               |\[0,INF\)      |
+|Step:                                      |步数               |\(-INF,INF\)   |
 
-**特殊的**:从自定义局面开始可能需要输入`F`以刷新.  
-**特殊的**:不保证非从*1*开始的*Step*可以正确`undo`(至少在 *初始Step* 和 *初始Step* *+* *1*时).  
+**特殊的**:  
+* 从自定义局面开始可能需要输入`F`以刷新.  
+* 不保证非从*1*开始的*Step*能正确运行.  
 
 ###### #ciallo~
