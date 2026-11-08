@@ -2,8 +2,9 @@
 # Crazychessplusplus
 
 这是一个由**ISO C99**制作的命令行(交互式)国际象棋变体(仅限`[/STD/only-cmd/]`)  
+  
 编译参数(*gcc*):  
-`-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-qual -Wcast-align -Wwrite-strings -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wnested-externs -Wcast-align -Wpointer-sign -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-default -Woverlength-strings -Wswitch-enum`  
+`-std=c99 -O3 -pedantic-errors -Wall -Wextra -Werror -Wshadow -Wcast-align -Wpointer-arith -Wstrict-prototypes -Wold-style-definition -Wnested-externs -Wmissing-prototypes -Wmissing-declarations -Wbad-function-cast -Wfloat-equal -Wundef -Wswitch-enum -Wswitch-default -Woverlength-strings -Wunused-result -Wformat-security -Woverlength-strings -s -static`  
 
 `10-Crazychessplusplus.c`是其它文件直接复制粘贴打包好的,删除了非标准库的调用  
 `12-/13-Crazychessplusplus.7z/.zip`是`11-Crazychessplusplus.exe`的压缩包  
@@ -35,7 +36,7 @@
 
 **Crazyhouse++::** 在*Crazyhouse*的基础上:  
 * 若放置格为中心*3\*3*范围内没有其它棋子且在规定步数之后(默认第*7*步开始),可以在不消耗备用棋子的情况下放置一个非后棋子(棋盘界外算有子).  
-* 若放置格为中心横竖两格斜线一格(共*12*格)的范围内没有其它棋子且在规定步数之后(默认第*7*步开始),可以在不消耗备用棋子的情况下放置一个后(棋盘界外算有子).  
+* 若放置格为中心横竖两格斜线一格(共*12*格)的范围内没有其它棋子且在规定步数之后(默认第*7*步开始)且放置格为空,可以在不消耗备用棋子的情况下放置一个后(棋盘界外算有子).  
 * **特殊的:** 吃掉兵升变的棋子将持有升变后的棋子,而非兵.  
 * **特殊的:** 若某个棋子持有数超过无符号字符类型最大值则此棋子持有数清零,重记.  
 
@@ -58,8 +59,8 @@
 * *获取标准命令行程序仓库链接*:在 *input Coding>>>* 中输入`H`或`h`.  
 
 ### 命令
-* `\[\[EOF\]\]`或`\[\[End of File-input\]\]`:从文件开始时:读到此命令时将输入换回*stdin*.  
-* `\[\[SOF\]\]`或`\[\[Stop of once File-input\]\]`:从文件开始时:读到此命令时将此次输入换回*stdin*.  
+* `[[EOF]]`或`[[End of File-input]]`:从文件开始时:读到此命令时将输入换回*stdin*.  
+* `[[SOF]]`或`[[Stop of once File-input]]`:从文件开始时:读到此命令时将此次输入换回*stdin*.  
 
 ### 输入格式
 * *UCI*坐标是先起始坐标然后目标坐标(*LNLN*).兵升变在输入正常坐标之后写*U*(*LNLNU*).  
@@ -81,11 +82,12 @@
 1. 存储由此仓库下载且未改动的(至少`0.6.0`)`11-Crazychessplusplus.exe`启用 *fast begin?* 时输出的`.Crazychessplusplus_file`.  
 2. 将此未改动的`.Crazychessplusplus_file`使用对应版本的`11-Crazychessplusplus.exe`打开.  
 3. 程序自动将可以写入的走法存储,若读取到*命令*则处理*命令*.  
-* **若文件被改动或不使用 _fast begin?_ 模式存储文件**:则*中断重新开始*不一定正确.  
+* **若文件被改动或不使用 _fast begin?_ 模式存储文件**:*中断重新开始*不一定正确.  
 
 ### 宏版本号
 * 字符串版本号从**0.4.3**格式确定为`"%01d.%01d.%01d"`(按*C*格式化解析).  
-* 八进制版本号从**0.5.3**格式确定为`0%02d%03d%03d`(按*C*格式化解析).  
+* 八进制版本号从**0.5.3**格式确定为`0%02d%03d%03d`(按*C*格式化解析);在**0.7.0**废弃.  
+* 十六进制版本号从**0.7.0**格式确定为`%03d%03d%03d`(按*C*格式化解析).  
 
 ### 编码
 * *96*位可读编码.  
@@ -127,7 +129,8 @@
 |Crazychessplusplus_file_name      |"Crazychessplusplus_save\[%Y-%m-%d+%H-%M-%S\].Crazychessplusplus_file"|文件名格式                      |char*    |
 
 **废弃**:  
-* *Crazychessplusplus_Input_end*:`0.6.0`废弃(规定为`'\n'`).
+* *Crazychessplusplus_Input_end*:`0.6.0`废弃(规定为`'\n'`).  
+* *Crazychessplusplus_only_one_King*:`0.7.0`废弃(规定为`1`).  
   
 **特殊的**:  
 * 不建议使用或修改 *\_\_DEBUG\_\_* .
@@ -166,7 +169,7 @@
 #### 运行时设置期
 * 运行时设置使用*stdin*设置,运行时设置期属于可执行文件开始运行到第一张棋盘打印并单局游戏结束重问是否保存编码开始到单局结束时.  
 * 运行时设置期不进行输入缓冲区清空.  
-* 默认填充(启用 *fast begin?* 时):`1011`.  
+* 默认填充(启用 *fast begin?* 时;除 *fast begin?* 询问项默认填充):`1011`.  
 * 询问项根据需要询问,不一定在运行时设置期出现全部询问项.  
 
 ##### 询问项
