@@ -1,0 +1,523 @@
+/*
+**SPDX-FileCopyrightText: 2026 FRLT <FRLT_Codeberg@163.com>
+**SPDX-License-Identifier: GPL-3.0-only
+*/
+#ifndef chess_main_fun_h
+#define chess_main_fun_h
+#include"01-main.h"
+#include"04-chessK.h"
+#include"05-chessQ.h"
+#include"06-chessR.h"
+#include"07-chessN.h"
+#include"08-chessB.h"
+#include"09-chessP.h"
+#include"03-chess_main_buffer.h"
+#if Crazyhouseplusplus_Use_ANSI
+	#define col_fg(r,g,b) "\033[38;2;"#r";"#g";"#b"m"
+	#define col_bg(r,g,b) "\033[48;2;"#r";"#g";"#b"m"
+	#define cls_col       "\033[0m\033[K"
+#else
+	#define col_fg(r,g,b) ""
+	#define col_bg(r,g,b) ""
+	#define cls_col       ""
+#endif
+#define bool flag
+static void fputc_(char input_char)
+{
+	if(!Crazyhouseplusplus_file&&!only_save_Coding)return;
+	fputc(input_char,Crazyhouseplusplus_file);
+}
+static void fprintf_str(const char*input_char,const char*input_)
+{
+	if(!Crazyhouseplusplus_file&&!only_save_Coding)return;
+	fprintf(Crazyhouseplusplus_file,input_char,input_);
+}
+static void fprintf_lstr(const char*input_char,size_t in)
+{
+	if(!Crazyhouseplusplus_file&&!only_save_Coding)return;
+	fprintf(Crazyhouseplusplus_file,input_char,in);
+}
+static void fprintf_d(const char*input_char,signed char input_)
+{
+	if(!Crazyhouseplusplus_file&&!only_save_Coding)return;
+	fprintf(Crazyhouseplusplus_file,input_char,input_);
+}
+static unsigned char check_chesspiece_is_true(unsigned char chesspiece,unsigned char line,unsigned char row)
+{
+	unsigned char bool=0;
+	if(chesspiece=='P'&&(line==0||line==7))goto ERROR;
+	if(Step>=Crazyhouseplusplus_Frist_put_step)
+	{
+		if(line<=7&&row<=7&&!Chessboard[line+0][row+0])++bool;
+		if(line!=7&&row<=7&&!Chessboard[line+1][row+0])++bool;
+		if(line!=0&&row<=7&&!Chessboard[line-1][row+0])++bool;
+		if(line<=7&&row!=7&&!Chessboard[line+0][row+1])++bool;
+		if(line<=7&&row!=0&&!Chessboard[line+0][row-1])++bool;
+		if(line!=7&&row!=0&&!Chessboard[line+1][row-1])++bool;
+		if(line!=7&&row!=7&&!Chessboard[line+1][row+1])++bool;
+		if(line!=0&&row!=7&&!Chessboard[line-1][row+1])++bool;
+		if(line!=0&&row!=0&&!Chessboard[line-1][row-1])++bool;
+	}
+	if(bool!=9)
+	{
+		if(Chessboard[line][row]!=C)goto ERROR;
+		switch(chesspiece)
+		{
+			case'Q':if(!Crazyhouse_piece_W[0])goto ERROR;--Crazyhouse_piece_W[0];break;
+			case'R':if(!Crazyhouse_piece_W[1])goto ERROR;--Crazyhouse_piece_W[1];break;
+			case'N':if(!Crazyhouse_piece_W[2])goto ERROR;--Crazyhouse_piece_W[2];break;
+			case'B':if(!Crazyhouse_piece_W[3])goto ERROR;--Crazyhouse_piece_W[3];break;
+			case'P':if(!Crazyhouse_piece_W[4])goto ERROR;--Crazyhouse_piece_W[4];break;
+			case'q':if(!Crazyhouse_piece_B[0])goto ERROR;--Crazyhouse_piece_B[0];break;
+			case'r':if(!Crazyhouse_piece_B[1])goto ERROR;--Crazyhouse_piece_B[1];break;
+			case'n':if(!Crazyhouse_piece_B[2])goto ERROR;--Crazyhouse_piece_B[2];break;
+			case'b':if(!Crazyhouse_piece_B[3])goto ERROR;--Crazyhouse_piece_B[3];break;
+			case'p':if(!Crazyhouse_piece_B[4])goto ERROR;--Crazyhouse_piece_B[4];break;
+			default:goto ERROR;
+		}
+	}
+	return 1;ERROR:return 0;
+}
+static inline void clear_check()
+{
+	memset(Cheak_Chessboard,both_uC,sizeof(Cheak_Chessboard));
+}
+void Check_check()
+{
+	clear_check();
+	for(unsigned char i=0;i<=7;++i)
+		for(unsigned char j=0;j<=7;++j)
+			switch(Chessboard[i][j])
+			{
+				case K:case k:auto_Check_Cmate_check_K(i,j);break;
+				case Q:case q:auto_Check_Cmate_check_Q(i,j);break;
+				case R:case r:auto_Check_Cmate_check_R(i,j);break;
+				case N:case n:auto_Check_Cmate_check_N(i,j);break;
+				case B:case b:auto_Check_Cmate_check_B(i,j);break;
+				case P:case p:auto_Check_Cmate_check_P(i,j);break;
+				default:break;
+			}
+}
+unsigned char Can_Move_to(unsigned char DPP,unsigned char frPosition,unsigned char toPosition)
+{
+	const unsigned char frline=frPosition%10,frrow=frPosition/10;
+	if( DPP)
+		switch(Chessboard[frline][frrow])
+		{
+			#define MOVE(x,y) \
+				if(CanMove_##x(DPP,frPosition,toPosition))return y;break
+			case Q: MOVE(Q,1);case R: MOVE(R,2);
+			case N: MOVE(N,3);case B: MOVE(B,4);
+			case P: MOVE(P,5);default:break;
+			#undef MOVE
+		}
+	if(!DPP)
+		switch(Chessboard[frline][frrow])
+		{
+			#define MOVE(x,y) \
+				if(CanMove_##x(DPP,frPosition,toPosition))return y;break
+			case q: MOVE(Q,1);case r: MOVE(R,2);
+			case n: MOVE(N,3);case b: MOVE(B,4);
+			case p: MOVE(P,5);default:break;
+			#undef MOVE
+		}
+	return 0;
+}
+unsigned char Try_Move_to(unsigned char DPP,unsigned char toPosition)
+{
+	if( DPP)
+		for(signed char i=0;i<=7;++i)
+			for(signed char j=0;j<=7;++j)
+				switch(Chessboard[i][j])
+				{
+					#define MOVE(x) \
+						if(Move_##x(DPP,j*10+i,toPosition))continue;else{Undo_Step(0);return 1;}
+					case Q: MOVE(Q);case R: MOVE(R);
+					case N: MOVE(N);case B: MOVE(B);
+					case P: MOVE(P);default:break;
+					#undef MOVE
+				}
+	if(!DPP)
+		for(signed char i=0;i<=7;++i)
+			for(signed char j=0;j<=7;++j)
+				switch(Chessboard[i][j])
+				{
+					#define MOVE(x) \
+						if(Move_##x(DPP,j*10+i,toPosition))continue;else{Undo_Step(0);return 1;}
+					case q: MOVE(Q);case r: MOVE(R);
+					case n: MOVE(N);case b: MOVE(B);
+					case p: MOVE(P);default:break;
+					#undef MOVE
+				}
+	return 0;
+}
+unsigned char Cmate_check(unsigned char DPP)//DPP->move
+{
+	const signed char cjPosition[8]={-22,-20,-18,-02,+02,+18,+20,+22};
+	const signed char    forline[8]={ -1, +0, +1, -1, +1, -1, +0, +1};
+	const signed char    forrow [8]={ -1, -1, -1, +0, +0, +1, +1, +1};
+	unsigned char bool=0,count=0,Position,COUNT=0,CanMoveTo;
+	Check_check();
+	if(!is_check(DPP))return 0;
+	MODE=isCheck;
+	#define thisPosition Cheak_Chessboard[i][j]
+	#define thisPositionBEcheck \
+		thisPosition==(DPP?Black_C:White_C)||thisPosition==both_iC\
+		||(DPP?Chessboard[i][j]>0:Chessboard[i][j]<0)
+	#define C(x,y) (DPP?x:y)
+	signed char line,row;
+	for(line=0;line<=7;++line)
+		for(row=0;row<=7;++row)
+			if(Chessboard[line][row]==C(K,k))
+				goto CONTINUE;
+	CONTINUE:
+	Position=row*10+line;
+	for(unsigned char i=(line>0?line-1:line);i<=line+1&&i<=7;++i)
+		for(unsigned char j=(row>0?row-1:row);j<=row+1&&j<=7;++j,++COUNT)
+			if(thisPositionBEcheck)++count;
+			//printf("[%d,%d]",count,COUNT);fflush(stdout);
+	if(count!=COUNT)return 0;
+	for(signed char i=0;i<=7;++i)
+		if(Position+cjPosition[i]>=0&&Position+cjPosition[i]<=77)
+			if(CanMove_K(DPP,Position,Position+cjPosition[i]))
+				return 0;
+	for(unsigned char i=0,count=0;i<=7;++i)//find check chesspiece
+		for(unsigned char j=0;j<=7;++j)
+		{
+			CanMoveTo=Can_Move_to(!DPP,j*10+i,Position);
+			if(!CanMoveTo)continue;
+			++count;
+			if(count==2)
+				return 1;
+			if(Try_Move_to(DPP,j*10+i))
+				return 0;
+		}
+	#undef C
+	#undef thisPositionBEcheck
+	#undef thisPosition
+	return 1;
+}
+static unsigned char input(unsigned char DPP)
+{
+	getchar_to_input_buffer();
+	signed char chesspiece=getchar_(),move;
+	unsigned char frPosition=0,toPosition=0;
+	if(isChessLetter(chesspiece)||isOtherLetter(chesspiece))
+	{
+		if(chesspiece=='G'){MODE=Give_UP;goto END;}
+		if(chesspiece=='1'){MODE=GetHalf;goto END;}
+		if(chesspiece=='F'){MODE=FLUSH_C;goto END;}
+		if(chesspiece=='U'){MODE=Undo_Sp;goto END;}
+		move=chesspiece;
+		chesspiece=getchar_();
+		if(chesspiece=='x')
+		{
+			move='P';
+		}
+		else if(chesspiece=='@')
+		{
+			toPosition =(getchar_()-'a')*10;
+			toPosition+=(getchar_()-'1');
+			switch(move)
+			{
+				#define C(x,y) (DPP?x:y)
+				case'Q':if(check_chesspiece_is_true(DPP?'Q':'q',7-toPosition%10,toPosition/10))
+						{Chessboard[7-toPosition%10][toPosition/10]=C(Q,q);break;}goto ERROR;
+				case'R':if(check_chesspiece_is_true(DPP?'R':'r',7-toPosition%10,toPosition/10))
+						{Chessboard[7-toPosition%10][toPosition/10]=C(R,r);break;}goto ERROR;
+				case'N':if(check_chesspiece_is_true(DPP?'N':'n',7-toPosition%10,toPosition/10))
+						{Chessboard[7-toPosition%10][toPosition/10]=C(N,n);break;}goto ERROR;
+				case'B':if(check_chesspiece_is_true(DPP?'B':'b',7-toPosition%10,toPosition/10))
+						{Chessboard[7-toPosition%10][toPosition/10]=C(B,b);break;}goto ERROR;
+				case'P':if(check_chesspiece_is_true(DPP?'P':'p',7-toPosition%10,toPosition/10))
+						{Chessboard[7-toPosition%10][toPosition/10]=C(P,p);break;}goto ERROR;
+				default:goto ERROR;
+				#undef C
+			}
+			Check_check();
+			if(is_check( DPP)){Undo_Step(0);goto ERROR;}
+			if(is_check(!DPP)){MODE=isCheck;goto END;}
+		}
+		else
+		{
+			ungetc_(chesspiece);
+			switch(move)
+			{
+				case'K':
+				case'Q':
+				case'R':
+				case'N':
+				case'B':
+				case'P':
+				case'k':
+				case'q':
+				case'r':
+				case'n':
+				case'b':
+				case'p':
+				default:goto ERROR;
+			}
+		}
+	}
+	else
+	{
+		ungetc_(chesspiece);
+		frPosition =  (getchar_()-'a')*10;
+		frPosition+=7-(getchar_()-'1');
+		toPosition =  (getchar_()-'a')*10;
+		toPosition+=7-(getchar_()-'1');
+		if(frPosition>77||toPosition>77||frPosition==toPosition)goto ERROR;
+		if( DPP&&Chessboard[frPosition%10][frPosition/10]<=0) goto ERROR;
+		if(!DPP&&Chessboard[frPosition%10][frPosition/10]>=0) goto ERROR;
+		chesspiece=getchar_();
+		#define MOVE frPosition/10+'a',frPosition%10+'1',toPosition/10+'a',toPosition%10+'1'
+		if(chesspiece=='-'&&!is_check(DPP))
+		{
+			chesspiece=getchar_();
+			if(chesspiece=='R'||chesspiece=='r')
+			{
+				if(Crazyhouseplusplus_file&&!only_save_Coding)
+					fprintf(Crazyhouseplusplus_file,"InputMove:%c%c-%c%c-R\n",MOVE);
+				if(KR_castling(DPP,frPosition,toPosition))goto ERROR;
+			}
+			else if(chesspiece=='Q'||chesspiece=='q')
+			{
+				if(Crazyhouseplusplus_file&&!only_save_Coding)
+					fprintf(Crazyhouseplusplus_file,"InputMove:%c%c-%c%c-Q\n",MOVE);
+				if(KQ_castling(DPP,frPosition,toPosition))goto ERROR;
+			}
+			goto CONTINUE;
+		}
+		if(Crazyhouseplusplus_file&&!only_save_Coding)
+			fprintf(Crazyhouseplusplus_file,"InputMove:%c%c->%c%c\n",MOVE);
+		#undef MOVE
+		switch(Chessboard[frPosition%10][frPosition/10])
+		{
+			#define MOVE(x) \
+				if(Move_##x(DPP,frPosition,toPosition))goto ERROR;break
+			case K:case k:MOVE(K);
+			case Q:case q:MOVE(Q);
+			case R:case r:MOVE(R);
+			case N:case n:MOVE(N);
+			case B:case b:MOVE(B);
+			case P:case p:MOVE(P);
+			default:break;
+			#undef MOVE
+		}
+	}
+	CONTINUE:
+	clear_chessin();
+	printf(cls_col "\n");
+	return 0;
+	ERROR:
+	printf(cls_col col_bg(255,0,0) col_fg(255,255,255) "Error Move" cls_col);
+	fprintf_str("%s","Error Move");
+	clear_chessin();
+	printf(cls_col "\n");
+	return 1;
+	END:
+	clear_chessin();
+	printf(cls_col);
+	return 0;
+}
+static void print_Chesspiece_point(signed char i,signed char j)
+{
+	#define Putchar(x) \
+		putchar(x);\
+		fputc_(x);
+	Putchar(' ');
+	switch(Chessboard[i][j])
+	{
+		case K:  Putchar('K');                                   break;
+		case Q:  Putchar('Q');                                   break;
+		case R:  Putchar('R');                                   break;
+		case N:  Putchar('N');                                   break;
+		case B:  Putchar('B');                                   break;
+		case P:  Putchar('P');                                   break;
+		case k:  Putchar('k');                                   break;
+		case q:  Putchar('q');                                   break;
+		case r:  Putchar('r');                                   break;
+		case n:  Putchar('n');                                   break;
+		case b:  Putchar('b');                                   break;
+		case p:  Putchar('p');                                   break;
+		default: putchar(' ');fputc_('#');break;
+	}
+	#undef Putchar
+}
+#define Print_unline(x) \
+	do{\
+		printf(col_bg(50,150,255) col_fg(000,000,000));\
+		if(BD){printf("%s",x?" B":" W");fprintf_str("%s",x?" B":" W");}\
+		else  {printf("%s",x?" W":" B");fprintf_str("%s",x?" W":" B");}\
+		printf(col_bg(120,255,120) col_fg(000,000,000));\
+		if(BD){printf(" a b c d e f g h");fprintf_str("%s\n"," a b c d e f g h ");}\
+		else  {printf(" h g f e d c b a");fprintf_str("%s\n"," h g f e d c b a ");}\
+		printf(cls_col "\n");\
+	}while(0)
+#define Print_QR(x,y) \
+	do{\
+		printf(col_bg(0,0,0) col_fg(255,255,255));\
+		printf("     " y "  ");fprintf_str("%s","     " y "  ");\
+		printf("Q:%d ",x[0]);  fprintf_d("Q:%d ",x[0]);\
+		printf("R:%d ",x[1]);  fprintf_d("R:%d ",x[1]);\
+		printf(cls_col);\
+	}while(0)
+#define Print_NBP(x) \
+	do{\
+		printf(col_bg(0,0,0) col_fg(255,255,255));\
+		printf("    ");        fprintf_str("%s","    ");\
+		printf("N:%d ",x[2]);  fprintf_d("N:%d ",x[2]); \
+		printf("B:%d ",x[3]);  fprintf_d("B:%d ",x[3]); \
+		printf("P:%d ",x[4]);  fprintf_d("P:%d ",x[4]); \
+		printf(cls_col);\
+	}while(0)
+unsigned char check_return_num(unsigned char DPP)
+{
+	#define YN "(Y;y;1/N;n;0):"
+	unsigned char input_;
+	if(MODE==Give_UP)
+	{
+		printf(col_bg(170,100,100) col_fg(0,0,0) "%s is GiveUp\n" cls_col,DPP?"white":"black");
+		fprintf_str("InputMove:%s is GiveUp\n",DPP?"white":"black");
+		fflush(stdout);
+		return Give_UP;
+	}
+	else if(MODE==GetHalf)
+	{
+		printf(col_bg(0,130,130) col_fg(0,0,0) "%s is peace talks" cls_col YN,DPP?"white":"black");
+		fprintf_str("InputMove:%s is peace talks" YN,DPP?"white":"black");
+		fflush(stdout);
+		do{input_=getchar();}while(!is_Y_N(&input_));
+		if(input_=='Y'){fprintf_str("%s","Y");return GetHalf;}
+		else           {fprintf_str("%s","N");return reEND;}
+	}
+	else if(MODE==Undo_Sp)
+	{
+		printf(col_bg(255,150,40) col_fg(0,0,0) "%s want Undo Step" cls_col YN,DPP?"white":"black");
+		fprintf_str("InputMove:%s is peace talks" YN,DPP?"white":"black");
+		fflush(stdout);
+		do{input_=getchar();}while(!is_Y_N(&input_));
+		if(Step<=2)
+		{
+			printf(col_bg(255,0,0) col_fg(0,0,0) "Error Cant undo" cls_col "\n\n");
+			fprintf_str("%s","Error Cant undo\n\n");
+			Step_DETE(1);return Undo_Sp;
+		}
+		printf("\n");
+		if(input_=='Y'){fprintf_str("%s","Y");Undo_Step(3);Step_DETE(3);return Undo_Sp;}
+		else           {fprintf_str("%s","N");             Step_DETE(1);return Undo_Sp;}
+	}
+	else if(MODE==FLUSH_C)
+	{
+		Step_DETE(1);
+		printf(col_bg(255,140,110) col_fg(0,0,0) "%s fflush\n\n" cls_col,DPP?"white":"black");
+		fprintf_str("InputMove:%s fflush\n\n",DPP?"white":"black");
+		fflush(stdout);
+		Check_check();
+		if(is_check(!DPP))
+		{
+			printf(col_bg(0,130,0) col_fg(0,0,0) "%s be Checkmate\n" cls_col,DPP?"black":"white");
+			fprintf_str("%s be Checkmate\n",DPP?"black":"white");
+			return reCmate;
+		}
+		if(is_check( DPP))
+		{
+			printf(col_bg(255,150,40) col_fg(0,0,0) "...is Checking...\n" cls_col);
+			fprintf_str("%s","...is Checking...\n");
+			fflush(stdout);
+		}
+		return reFFend;
+	}
+	else return reEND;
+	#undef YN
+}
+unsigned char BoardDirection_DirectionPlacePiece(unsigned char BD,unsigned char DPP)
+{
+	static unsigned char bool=0;
+	unsigned char bool_piece=1;
+	++Step;
+	if     (BD=='W')BD=1;
+	else if(BD=='B')BD=0;
+	else            exit(1);
+	printf(col_bg(230,140,220) col_fg(000,000,000) "Step:%zu",Step);
+	fprintf_lstr("Step:%zu",Step);
+	if(Step<Crazyhouseplusplus_Frist_put_step)
+	{
+		printf("-cant put chesspiece\n" cls_col);
+		fprintf_str("%s","-cant put chesspiece\n");
+	}
+	else
+	{
+		printf("\n" cls_col);
+		fprintf_str("%s","\n");
+	}
+	Print_unline(1);
+	for(signed char i=(BD?0:7);(BD?i<8:i>=0);(BD?++i:--i))
+	{
+		printf(col_bg(255,255,255) col_fg(000,000,000) " %d" cls_col,8-i);
+		for(signed char j=(BD?0:7);(BD?j<8:j>=0);(BD?++j:--j))
+		{
+			if(!bool_piece)printf(col_bg(160,110,065));
+			else           printf(col_bg(250,210,150));
+			bool_piece=!bool_piece;
+			if(Chessboard[i][j]<0)printf(col_fg(000,000,000));
+			if(Chessboard[i][j]>0)printf(col_fg(255,255,255));
+			print_Chesspiece_point(i,j);
+		}
+		bool_piece=!bool_piece;
+		printf(col_bg(255,255,255) col_fg(000,000,000) " %d" cls_col,8-i);
+		if(BD)
+		{
+			if(i==1) Print_QR (Crazyhouse_piece_B,"B");
+			if(i==2) Print_NBP(Crazyhouse_piece_B    );
+			if(i==5) Print_QR (Crazyhouse_piece_W,"W");
+			if(i==6) Print_NBP(Crazyhouse_piece_W    );
+		}
+		else
+		{
+			if(i==6) Print_QR (Crazyhouse_piece_W,"W");
+			if(i==5) Print_NBP(Crazyhouse_piece_W    );
+			if(i==2) Print_QR (Crazyhouse_piece_B,"B");
+			if(i==1) Print_NBP(Crazyhouse_piece_B    );
+		}
+		fputc_('\n');
+		printf(cls_col "\n");
+	}
+	Print_unline(0);
+	if     (DPP=='W')DPP=1;
+	else if(DPP=='B')DPP=0;
+	else            exit(1);
+	fprintf_output_Chessboard_Coding(output_Chessboard_Coding_fun());
+	if(Cmate_check(DPP))
+	{
+		printf(col_bg(0,130,0) col_fg(0,0,0) "%s be Checkmate\n" cls_col,DPP?"white":"black");
+		fprintf_str("%s be Checkmate\n",DPP?"white":"black");
+		fflush(stdout);
+		return reCmate;
+	}
+	if(MODE==isCheck)
+	{
+		printf(col_bg(255,150,40) col_fg(0,0,0) "...is Checking...\n" cls_col);
+		fprintf_str("%s","...is Checking...\n");
+		fflush(stdout);
+		MODE=Clear_M;
+	}
+	do{
+		printf(col_bg(150,150,000) col_fg(255,255,255) "InputMove:" cls_col);
+		fflush(stdout);flushfile();
+	}while(input(DPP));
+	SAVE_STEP();
+	if(Pawn!=255)
+	{
+		if(!bool)bool=1;
+		else
+			if((DPP&&Chessboard[7-Pawn%10][Pawn/10]<0)||(!DPP&&Chessboard[7-Pawn%10][Pawn/10]>0))
+			{bool=0;Pawn=255;}
+	}
+	return check_return_num(DPP);
+}
+#undef Print_unline
+#undef Print_QR
+#undef Print_NBP
+#undef bool
+#endif
