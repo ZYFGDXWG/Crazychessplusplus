@@ -1,0 +1,3 @@
+0020260701-231019-Crazychessplusplus-0.0.0完成
+<bug::01>[]无法使用SAN输入
+<bug::02>[]无法自动Checkmate检查
