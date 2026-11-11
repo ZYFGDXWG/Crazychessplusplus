@@ -1154,7 +1154,7 @@ static inline unsigned char CanMove_K(cuc DPP,cuc frPosition,cuc toPosition)
 	if(AC_check(toline,torow))                                    goto ERROR;
 	#undef AC_check
 	#define Condition(x,y) if(frPosition+c##x##Position[i]==toPosition&&y)goto CONTINUE
-	#define I(x,y) (y+(((y+x>7)||(y+x<0))?0:(x+y)))
+	#define I(x,y) (y+(((y+x>7)||(y+x<0))?0:x))
 	#define Check(x,y) (DPP?Chessboard[I(x,frline)][I(y,frrow)]>0:Chessboard[I(x,frline)][I(y,frrow)]<0)
 	for(signed char i=0;i<=7;++i)Condition(f,1);
 	for(signed char i=0;i<=7;++i)Condition(j,Check(forline[i],forrow[i]));
